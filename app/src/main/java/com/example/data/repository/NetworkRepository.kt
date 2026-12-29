@@ -1074,25 +1074,15 @@ class NetworkRepository(
         val enabledRules = rules.filter { it.isEnabled }
         if (enabledRules.isEmpty()) return true
         val cal = Calendar.getInstance()
-        val dayBitIndex = when (cal.get(Calendar.DAY_OF_WEEK)) {
-            Calendar.SATURDAY -> 0
-            Calendar.SUNDAY -> 1
-            Calendar.MONDAY -> 2
-            Calendar.TUESDAY -> 3
-            Calendar.WEDNESDAY -> 4
-            Calendar.THURSDAY -> 5
-            Calendar.FRIDAY -> 6
-            else -> 0
-        }
         val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
         return enabledRules.any { rule ->
-            val dayMatch = (rule.daysMask and (1 shl dayBitIndex)) != 0
-            if (!dayMatch) return@any false
-            if (rule.startMinutes <= rule.endMinutes) {
-                nowMin in rule.startMinutes..rule.endMinutes
-            } else {
-                nowMin >= rule.startMinutes || nowMin <= rule.endMinutes
-            }
+            ScheduleTimeMatcher.isInside(
+                daysMask = rule.daysMask,
+                startMinutes = rule.startMinutes,
+                endMinutes = rule.endMinutes,
+                dayOfWeek = cal.get(Calendar.DAY_OF_WEEK),
+                minuteOfDay = nowMin,
+            )
         }
     }
 
