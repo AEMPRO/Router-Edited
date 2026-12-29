@@ -974,8 +974,11 @@ class NetworkRepository(
                 device.blockUntilEpochMs != null &&
                 now >= device.blockUntilEpochMs
             ) {
+                // In LIVE mode, do not report the device as restored until the router
+                // confirms that its MAC-filter rule was removed. A failed request is
+                // retried by the next expiry check instead of leaving local state lying.
                 if (settings.mode == AppMode.LIVE) {
-                    routerClient.setMacBlocked(
+                    val restoreResult = routerClient.setMacBlocked(
                         settings.routerHost,
                         settings.routerUsername,
                         settings.routerPassword,
@@ -984,6 +987,7 @@ class NetworkRepository(
                         blocked = false,
                         lang = lang,
                     )
+                    if (restoreResult is RouterResult.Error) continue
                 }
                 dao.updateDevice(
                     device.copy(
