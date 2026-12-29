@@ -1,0 +1,6 @@
+{
+  "name": "درع الشبكة",
+  "description": "تطبيق تحكم متكامل في راوتر ZTE ZXHN H188A لإدارة الأجهزة والحصص وحظر التطبيقات عبر NextDNS وAdGuard Home",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

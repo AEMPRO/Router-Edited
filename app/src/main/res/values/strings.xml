@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">درع الشبكة</string>
+    <string name="notification_channel_quota_name">تنبيهات حصص البيانات</string>
+    <string name="notification_channel_quota_desc">إشعارات اقتراب الأجهزة من 80% أو تجاوز 100% من الحصة</string>
+    <string name="notification_channel_control_name">تنبيهات التحكم والجدولة</string>
+    <string name="notification_channel_control_desc">إشعارات انتهاء الفصل المؤقت وتغييرات الاتصال بالراوتر</string>
+    <string name="mode_preview">وضع المعاينة</string>
+    <string name="mode_live">اتصال حقيقي</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_devices">الأجهزة</string>
+    <string name="nav_analytics">التحليلات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="period_daily">يومي</string>
+    <string name="period_weekly">أسبوعي</string>
+    <string name="period_monthly">شهري</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_close">إغلاق</string>
+    <string name="cd_router_banner">خلفية لوحة راوتر ZTE ZXHN H188A</string>
+    <string name="cd_device_type">أيقونة نوع الجهاز</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_refresh">تحديث البيانات</string>
+    <string name="settings_design_title">تصميم التطبيق والمظهر</string>
+    <string name="settings_design_subtitle">التصميم الحالي هو الافتراضي، ويمكنك التبديل فوراً بين التصاميم المضافة.</string>
+    <string name="settings_design_default">الافتراضي</string>
+    <string name="settings_design_default_desc">التصميم الداكن التقني الحالي</string>
+    <string name="settings_design_wireframe">wireframe</string>
+    <string name="settings_design_wireframe_desc">تصميم أحادي اللون بحدود دقيقة</string>
+    <string name="settings_design_breeze">breeze</string>
+    <string name="settings_design_breeze_desc">تصميم حيوي بألوان مخصصة ووضع ليلي/نهاري</string>
+    <string name="settings_theme_mode_title">وضع الألوان</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_system">تلقائي</string>
+</resources>
