@@ -3,6 +3,8 @@ name: Android release APK
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +41,7 @@ jobs:
       - name: Run available unit test
         run: |
           chmod +x ./gradlew
-          ./gradlew :app:testDebugUnitTest --tests com.example.ExampleUnitTest --no-daemon
+          ./gradlew :app:testDebugUnitTest --no-daemon
 
       - name: Build release APK with permanent signing key
         if: env.HAS_KEY == 'true'
